@@ -1,0 +1,24 @@
+ {% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    save_entry
+{% endblock %}
+
+{% block body %}
+    <h2>{{title}}</h2>
+    <form action="save_entry" method="post">
+        {% csrf_token %}
+        <div>
+            <label for="title">page title:</label><br>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <br>
+        <div>
+            <label for="content">content (Markdown):</label><br>
+            <textarea name="content" id="content" rows="10" required></textarea>
+        </div><br>
+        <button type="submit">save Pages</button>
+    </form>
+
+    
+{% endblock %}
